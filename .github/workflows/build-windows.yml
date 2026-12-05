@@ -1,9 +1,6 @@
 name: Build WINQ-EMU (Windows x64)
 
 on:
-  push:
-    branches: [alpha10, main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
