@@ -49,6 +49,7 @@ jobs:
             mingw-w64-ucrt-x86_64-zstd
             mingw-w64-ucrt-x86_64-libslirp
             mingw-w64-ucrt-x86_64-nsis
+            mingw-w64-ucrt-x86_64-spice
 
       - name: Fetch matching virglrenderer and QEMU forks
         run: |
