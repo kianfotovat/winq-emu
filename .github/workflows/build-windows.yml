@@ -54,11 +54,16 @@ jobs:
       - name: Fetch matching virglrenderer and QEMU forks
         run: |
           set -euo pipefail
+
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
           mkdir -p _deps
           git clone --depth 1 --branch "$VIRGL_REF" \
             https://github.com/cmspam/winq-emu-virglrenderer.git _deps/virglrenderer
           git clone --depth 1 --branch "$QEMU_REF" \
             https://github.com/cmspam/winq-emu-qemu.git _deps/qemu
+
           echo "virglrenderer commit: $(git -C _deps/virglrenderer rev-parse HEAD)"
           echo "QEMU commit: $(git -C _deps/qemu rev-parse HEAD)"
 
