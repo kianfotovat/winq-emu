@@ -152,6 +152,9 @@ jobs:
           grep -qi whpx accelerators.txt
           installer/bin/qemu-system-x86_64.exe -device help > devices.txt
           grep -q 'virtio-vga-gl' devices.txt
+          installer/bin/qemu-system-x86_64.exe -chardev help > chardevs.txt 2>&1
+          grep -q 'qemu-vdagent' chardevs.txt
+          echo "Clipboard backend verified"
 
       - name: Create portable ZIP and NSIS installer
         run: |
