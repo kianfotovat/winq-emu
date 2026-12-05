@@ -67,6 +67,26 @@ jobs:
           echo "virglrenderer commit: $(git -C _deps/virglrenderer rev-parse HEAD)"
           echo "QEMU commit: $(git -C _deps/qemu rev-parse HEAD)"
 
+      - name: Apply SDL clipboard support patch
+        run: |
+          set -euo pipefail
+
+          PATCH="$PWD/patches/qemu/0001-ui-sdl2-add-clipboard-sharing-via-qemu-vdagent.patch"
+
+          test -s "$PATCH"
+
+          git -C _deps/qemu apply --check "$PATCH"
+
+          git -C _deps/qemu \
+            -c user.name="WINQ-EMU CI" \
+            -c user.email="ci@users.noreply.github.com" \
+            am "$PATCH"
+
+          grep -q -- '--enable-spice' _deps/qemu/build.sh
+          test -f _deps/qemu/ui/sdl2-clipboard.c
+
+          echo "Clipboard patch applied successfully"
+
       - name: Build and install virglrenderer (Venus + D3D11 video)
         run: |
           set -euo pipefail
